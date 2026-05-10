@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书超市巡检运营 Skills - 完整流程图</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { text-align: center; color: white; font-size: 2.2em; margin-bottom: 8px; }
+        .subtitle { text-align: center; color: rgba(255,255,255,0.9); margin-bottom: 30px; font-size: 1.1em; }
+        .diagram-section {
+            background: white; border-radius: 20px; padding: 30px;
+            margin-bottom: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .diagram-title {
+            color: #333; font-size: 1.5em; margin-bottom: 20px;
+            padding-bottom: 15px; border-bottom: 3px solid #667eea;
+        }
+        .mermaid { display: flex; justify-content: center; overflow-x: auto; padding: 10px; }
+        .note {
+            background: #FFF3E0; border-left: 4px solid #FF9800;
+            padding: 12px 16px; margin: 10px 0; border-radius: 4px;
+            font-size: 0.95em; color: #333;
+        }
+        .note strong { color: #E65100; }
+        .footer { text-align: center; color: rgba(255,255,255,0.8); margin-top: 20px; padding: 20px; }
+        .nav {
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+            margin-bottom: 24px; background: rgba(255,255,255,0.1);
+            padding: 12px; border-radius: 12px;
+        }
+        .nav a {
+            color: white; text-decoration: none; padding: 8px 16px;
+            background: rgba(255,255,255,0.2); border-radius: 8px;
+            font-size: 14px; transition: all 0.2s;
+        }
+        .nav a:hover { background: rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🦞 小红书超市巡检运营 Skills</h1>
+    <p class="subtitle">完整流程图 | 自媒体IP：底层打工人，靠做兼职和推广兼职赚零钱</p>
+
+    <div class="nav">
+        <a href="#global">📋 全局规则</a>
+        <a href="#env">🚀 环境检测</a>
+        <a href="#post">📝 发帖流程</a>
+        <a href="#comment">💬 评论引流</a>
+        <a href="#reply">🔄 回复评论</a>
+        <a href="#keepalive">🌐 账号保活</a>
+        <a href="#batch">⚡ 批量运营</a>
+        <a href="#freq">📊 频率控制</a>
+    </div>
+
+    <!-- 全局规则 -->
+    <div class="diagram-section" id="global">
+        <div class="diagram-title">📋 全局规则（所有任务必须遵守）</div>
+        <div class="mermaid">
+flowchart TB
+    A["全局规则"]
+
+    A --> B["G1 模板使用"]
+    B --> B1["⚠️ 所有模板仅供参考"]
+    B1 --> B2["实际内容需灵活生成"]
+    B2 --> B3["禁止直接复制模板"]
+
+    A --> C["G2 敏感词"]
+    C --> C1["报酬类：高薪→报酬不错"]
+    C1 --> C2["联系类：微信→看我主页"]
+    C2 --> C3["承诺类：保证→删除"]
+
+    A --> D["G3 频率保护"]
+    D --> D1["操作间隔不低于规定值"]
+    D1 --> D2["每日操作不超限"]
+    D2 --> D3["连续失败3次自动暂停"]
+
+    A --> E["G4 记录"]
+    E --> E1["每次操作后更新记录"]
+    E1 --> E2["避免重复操作"]
+    E2 --> E3["便于复盘分析"]
+
+    A --> F["G5 IP人设"]
+    F --> F1["底层打工人视角"]
+    F1 --> F2["接地气、真实、不装"]
+    F2 --> F3["无AI感、无模板感"]
+
+    A --> G["G6 图片"]
+    G --> G1["真实拍摄，禁止网图"]
+    G1 --> G2["清晰可见产品"]
+
+    style A fill:#667eea,color:#fff
+    style B fill:#f44336,color:#fff
+    style C fill:#f44336,color:#fff
+        </div>
+        <div class="note"><strong>⚠️ 核心原则</strong>：所有话术、模板、提示词仅供参考！实际生成内容需基于IP人设和场景灵活调整，不要照搬模板。</div>
+    </div>
+
+    <!-- 环境检测 -->
+    <div class="diagram-section" id="env">
+        <div class="diagram-title">🚀 流程一：自动环境检测与安装</div>
+        <div class="mermaid">
+flowchart TD
+    A([用户激活 Skills]) --> B{检查自定义路径}
+    B -->|XHS_SKILLS_PATH| C[使用自定义路径]
+    B -->|无配置| D[使用默认路径 ~/.qclaw/skills/]
+
+    C --> E{路径是否存在?}
+    D --> E
+    E -->|否| F[git clone xiaohongshu-skills]
+    F --> G[uv sync 安装依赖]
+    E -->|是| H[检查Python依赖]
+
+    G --> H
+    H --> I{依赖完整?}
+    I -->|否| J[uv sync]
+    I -->|是| K[检查Chrome]
+    J --> K
+
+    K --> L{Chrome可用?}
+    L -->|否| M[启动Chrome]
+    L -->|是| N[检查登录状态]
+    M --> N
+
+    N --> O{已登录?}
+    O -->|是| P([✓ 环境就绪])
+    O -->|否| Q[弹出二维码扫码]
+
+    style A fill:#4CAF50,color:#fff
+    style P fill:#4CAF50,color:#fff
+    style Q fill:#FF9800,color:#fff
+        </div>
+        <div class="note"><strong>自动修复</strong>：缺失依赖会自动安装，无需手动干预。如遇问题，按提示扫码登录即可。</div>
+    </div>
+
+    <!-- 发帖流程 -->
+    <div class="diagram-section" id="post">
+        <div class="diagram-title">📝 流程二：自动发帖</div>
+        <div class="note"><strong>⚠️ 重要</strong>：所有提示词模板仅供参考！实际内容需基于IP人设和场景灵活生成。</div>
+        <div class="mermaid">
+flowchart TD
+    A([用户说: 发巡检帖子]) --> B[读取 发帖记录.json]
+    B --> C[分析已发内容<br/>避免重复]
+    C --> D[读取 推文提示词.md<br/>⚠️ 仅作参考]
+
+    D --> E{选择场景}
+    E -->|日常| E1[日常分享<br/>随手拍巡检日常]
+    E -->|任务| E2[任务上架<br/>有新任务招人]
+    E -->|新手| E3[新手引导<br/>教新人做巡检]
+    E -->|紧急| E4[紧急补岗<br/>急招补人]
+    E -->|组合| E5[组合巡检<br/>多产品一起推]
+
+    E1 --> F
+    E2 --> F
+    E3 --> F
+    E4 --> F
+    E5 --> F
+
+    F{选择产品<br/>轮换原则}
+    F -->|饮料| G1[饮料巡检图片/]
+    F -->|牛奶| G2[牛奶巡检图片/]
+    F -->|牙膏| G3[牙膏巡检图片/]
+    F -->|调味品| G4[调味品巡检图片/]
+
+    G1 --> H[随机抽取 1-3张图片]
+    G2 --> H
+    G3 --> H
+    G4 --> H
+
+    H --> I[基于IP人设+场景<br/>灵活生成文案<br/>安利巡检兼职<br/>引导看主页]
+
+    I --> J{合规检查}
+    J -->|敏感词| K[替换为合规词]
+    J -->|字数| L[控制在30字左右]
+    J -->|联系方式| M[改为看主页]
+
+    K --> N[展示文案确认]
+    L --> N
+    M --> N
+
+    N --> O{用户确认?}
+    O -->|取消| P([已取消])
+    O -->|确认| Q[xhs-cli publish]
+    Q --> R[更新 发帖记录.json]
+    R --> S([✓ 发帖完成])
+
+    style A fill:#4CAF50,color:#fff
+    style S fill:#4CAF50,color:#fff
+    style P fill:#f44336,color:#fff
+    style I fill:#9C27B0,color:#fff
+        </div>
+        <div class="note">
+            <strong>场景说明</strong>：<br>
+            • 日常分享 = 随手拍风格，记录巡检日常<br>
+            • 任务上架 = 有新任务要招人<br>
+            • 新手引导 = 手把手教新人<br>
+            • 紧急补岗 = 急招人<br>
+            • 组合巡检 = 同时推多种产品
+        </div>
+    </div>
+
+    <!-- 评论引流 -->
+    <div class="diagram-section" id="comment">
+        <div class="diagram-title">💬 流程三：评论引流（核心重点！）</div>
+        <div class="note"><strong>⚠️ 重要</strong>：所有话术仅供参考！需基于IP人设灵活生成，不要照搬。</div>
+        <div class="mermaid">
+flowchart TD
+    A([用户说: 评论引流]) --> B[搜索帖子]
+    B --> C{关键词优先级}
+
+    C -->|高| D1["超市巡检<br/>XX市兼职"]
+    C -->|中| D2["兼职、副业<br/>学生党兼职"]
+    C -->|低| D3["搞钱、零花钱<br/>外快"]
+
+    D1 --> E[筛选最新帖子]
+    D2 --> E
+    D3 --> E
+
+    E --> F[打开帖子]
+    F --> G[扫描评论区]
+
+    G --> H{有兼职意向评论?}
+    H -->|有| I[方式B: 回复意向评论<br/>🟢 重点！20-25条/天]
+    H -->|无| J[方式A: 借楼评论<br/>🔵 补充！2-3条/天]
+
+    I --> I1{识别触发词}
+    I1 -->|"怎么做/求带"| I2["同招，看我主页"]
+    I1 -->|"还要吗/想报名"| I3["有的！看主页"]
+    I1 -->|"地区名"| I4["同地区，看主页"]
+    I1 -->|"学生/宝妈"| I5["适合你，看主页"]
+
+    J --> J1["我这有活<br/>超市巡检<br/>拍照就行"]
+
+    I2 --> K
+    I3 --> K
+    I4 --> K
+    I5 --> K
+    J1 --> K
+
+    K{合规检查}
+    K -->|敏感词| L[替换]
+    K -->|重复检查| M[同评论不重复]
+    K -->|频率| N["B间隔3min<br/>A间隔5min"]
+
+    L --> O[发布评论]
+    M --> O
+    N --> O
+
+    O --> P[记录 评论记录.json]
+    P --> Q{继续此帖?}
+    Q -->|是| R{单帖<5条?}
+    R -->|是| S[等待3-5分钟]
+    S --> T[换话术换对象]
+    T --> G
+    R -->|否| U([此帖已达上限])
+    Q -->|否| V([✓ 评论完成])
+
+    style A fill:#4CAF50,color:#fff
+    style V fill:#4CAF50,color:#fff
+    style I fill:#E91E63,color:#fff
+    style J fill:#2196F3,color:#fff
+        </div>
+        <div class="note">
+            <strong>方式对比</strong>：<br>
+            • 方式A（借楼）：每日2-3条 / 间隔5分钟<br>
+            • 方式B（回复意向）：每日20-25条 / 间隔3分钟 ← <strong>核心！</strong><br>
+            • 方式B更精准（对方已有兼职意向）
+        </div>
+    </div>
+
+    <!-- 方式对比 -->
+    <div class="diagram-section">
+        <div class="diagram-title">🔄 评论引流：方式A vs 方式B 详细对比</div>
+        <div class="mermaid">
+flowchart LR
+    subgraph A["方式A: 借楼评论"]
+        A1["帖子讨论兼职<br/>找人话题"] --> A2["在帖子底部<br/>直接评论"]
+        A2 --> A3["灵活生成话术<br/>引导看主页"]
+    end
+
+    subgraph B["方式B: 回复意向评论 ⭐"]
+        B1["评论区有人说<br/>怎么做/求带/还要吗"] --> B2["回复这条评论"]
+        B2 --> B3["灵活生成话术<br/>引导看主页"]
+    end
+
+    A3 --> C["每日上限: 2-3条<br/>间隔: 5分钟"]
+    B3 --> D["每日上限: 20-25条<br/>间隔: 3分钟"]
+
+    style A1 fill:#E3F2FD,stroke:#2196F3,color:#333
+    style A2 fill:#BBDEFB,stroke:#2196F3,color:#333
+    style A3 fill:#90CAF9,stroke:#2196F3,color:#333
+    style B1 fill:#FCE4EC,stroke:#E91E63,color:#333
+    style B2 fill:#F8BBD0,stroke:#E91E63,color:#333
+    style B3 fill:#F48FB1,stroke:#E91E63,color:#333
+    style D fill:#E91E63,color:#fff
+        </div>
+        <div class="note"><strong>💡 建议</strong>：优先使用方式B，精准度高、可操作量大、对方已有明确意向。</div>
+    </div>
+
+    <!-- 回复评论 -->
+    <div class="diagram-section" id="reply">
+        <div class="diagram-title">🔄 流程四：回复评论（自己的帖子）</div>
+        <div class="mermaid">
+flowchart TD
+    A([用户说: 回复评论]) --> B[获取自己帖子的评论]
+    B --> C[扫描所有评论]
+
+    C --> D{评论分类}
+    D -->|"怎么做/多少钱"| E1[🔴高优先级: 必回]
+    D -->|"想做的/求带"| E2[🔴高优先级: 必回]
+    D -->|"点赞/表情"| E3[🟡中优先级: 选回]
+    D -->|"简单支持"| E4[🟢低优先级: 跳过]
+    D -->|"已回复过"| E5[⚫跳过]
+
+    E1 --> F[按优先级排序]
+    E2 --> F
+    E3 -.->|可选| F
+
+    F --> G[灵活选择回复话术]
+    G --> G1["有~看我主页"]
+    G --> G2["主页有详情"]
+    G --> G3["私你了"]
+    G --> G4["看主页联系"]
+
+    G1 --> H[发布回复]
+    G2 --> H
+    G3 --> H
+    G4 --> H
+
+    H --> I[更新 回复记录.json]
+    I --> J{今日回复<15条?}
+    J -->|是| K{间隔>3秒?}
+    J -->|否| L([今日已达上限])
+    K -->|否| M[等待3秒]
+    K -->|是| N([✓ 回复完成])
+    M --> C
+
+    style A fill:#4CAF50,color:#fff
+    style N fill:#4CAF50,color:#fff
+    style L fill:#FF9800,color:#fff
+    style E1 fill:#FFCDD2,stroke:#f44336,color:#333
+    style E2 fill:#FFCDD2,stroke:#f44336,color:#333
+        </div>
+    </div>
+
+    <!-- 账号保活 -->
+    <div class="diagram-section" id="keepalive">
+        <div class="diagram-title">🌐 流程五：账号保活浏览</div>
+        <div class="mermaid">
+flowchart TD
+    A([用户说: 浏览保活]) --> B[启动Chrome]
+    B --> C[获取首页推荐]
+    C --> D[随机浏览笔记]
+
+    D --> E{模拟真实用户}
+    E -->|停留| F1[观看3-8秒]
+    E -->|滑动| F2[正常滑动]
+    E -->|点赞| F3["偶尔点赞<br/>(不要太频繁)"]
+    E -->|收藏| F4[偶尔收藏]
+
+    F1 --> G[等待30秒]
+    F2 --> G
+    F3 --> G
+    F4 --> G
+
+    G --> H{达到时长?<br/>10-20分钟}
+    H -->|否| D
+    H -->|是| I([✓ 保活完成])
+
+    style A fill:#4CAF50,color:#fff
+    style I fill:#4CAF50,color:#fff
+        </div>
+        <div class="note"><strong>目的</strong>：模拟真实用户行为，保持账号活跃度，降低被风控概率。</div>
+    </div>
+
+    <!-- 批量运营 -->
+    <div class="diagram-section" id="batch">
+        <div class="diagram-title">⚡ 流程六：批量日常运营（一键执行）</div>
+        <div class="mermaid">
+flowchart TD
+    A([用户说: 日常运营]) --> B[Step1 环境检查]
+    B --> C{xhs-cli可用?}
+    C -->|否| D[自动修复]
+    C -->|是| E[Step2 账号保活]
+    D --> E
+
+    E --> F[浏览10-20分钟]
+    F --> G[Step3 发帖检查]
+    G --> H{今日已发帖?}
+    H -->|是| I[跳过发帖]
+    H -->|否| J{距上次>48h?}
+    J -->|是| K[执行发帖]
+    J -->|否| I
+
+    I --> L[Step4 评论引流]
+    K --> L
+    L --> M["方式A: 2-3条<br/>方式B: 20-25条"]
+
+    M --> N[Step5 回复评论]
+    N --> O[回复10-15条]
+
+    O --> P[Step6 更新记录]
+    P --> Q[生成运营日报]
+    Q --> R([✓ 日常运营完成])
+
+    style A fill:#4CAF50,color:#fff
+    style R fill:#4CAF50,color:#fff
+    style K fill:#2196F3,color:#fff
+    style L fill:#E91E63,color:#fff
+    style N fill:#9C27B0,color:#fff
+        </div>
+    </div>
+
+    <!-- 频率总览 -->
+    <div class="diagram-section" id="freq">
+        <div class="diagram-title">📊 频率控制总览</div>
+        <div class="mermaid">
+flowchart LR
+    subgraph tasks["任务类型"]
+        T1["📝 发帖"]
+        T2["💬 方式A评论"]
+        T3["💬 方式B评论"]
+        T4["🔄 回复评论"]
+        T5["🌐 账号保活"]
+    end
+
+    subgraph limits["每日上限"]
+        L1["1篇"]
+        L2["2-3条"]
+        L3["20-25条 ⭐"]
+        L4["10-15条"]
+        L5["20分钟"]
+    end
+
+    subgraph intervals["操作间隔"]
+        I1["48小时"]
+        I2["5分钟"]
+        I3["3分钟"]
+        I4["3秒"]
+        I5["30秒"]
+    end
+
+    T1 --> L1 --> I1
+    T2 --> L2 --> I2
+    T3 --> L3 --> I3
+    T4 --> L4 --> I4
+    T5 --> L5 --> I5
+
+    style T3 fill:#E91E63,color:#fff
+    style L3 fill:#E91E63,color:#fff
+    style I3 fill:#E91E63,color:#fff
+        </div>
+        <div class="note"><strong>⭐ 核心</strong>：方式B（回复意向评论）是重点，每日可操作20-25条，精准度高。</div>
+    </div>
+
+    <!-- 数据流 -->
+    <div class="diagram-section">
+        <div class="diagram-title">📁 数据文件与记录</div>
+        <div class="mermaid">
+flowchart TD
+    subgraph input["输入文件"]
+        IN1["小红书自动化推文提示词.md<br/>(参考风格)"]
+        IN2["发帖图片/<br/>饮料/牛奶/牙膏/调味品"]
+        IN3["巡检图片.json"]
+    end
+
+    subgraph records["记录文件"]
+        RE1["发帖记录.json"]
+        RE2["评论记录.json"]
+        RE3["回复记录.json"]
+    end
+
+    subgraph output["输出"]
+        OU1["小红书帖子"]
+        OU2["评论内容"]
+        OU3["运营日报"]
+    end
+
+    IN1 --> |参考| OU1
+    IN2 --> |图片| OU1
+    IN3 --> |图片路径| OU1
+
+    OU1 --> |记录| RE1
+    OU2 --> |记录| RE2
+    OU3 --> |记录| RE3
+
+    RE1 --> |分析| OU3
+    RE2 --> |分析| OU3
+    RE3 --> |分析| OU3
+
+    style IN1 fill:#E3F2FD,stroke:#2196F3,color:#333
+    style IN2 fill:#E8F5E9,stroke:#4CAF50,color:#333
+    style RE1 fill:#FFF3E0,stroke:#FF9800,color:#333
+    style RE2 fill:#FFF3E0,stroke:#FF9800,color:#333
+    style RE3 fill:#FFF3E0,stroke:#FF9800,color:#333
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🦞 小红书超市巡检运营 Skills | 自媒体IP：底层打工人</p>
+        <p>完整文档：rules/ + templates/ 目录 | 更新时间：2026-05-10</p>
+    </div>
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        flowchart: {
+            useMaxWidth: true,
+            htmlLabels: true,
+            curve: 'basis'
+        }
+    });
+</script>
+</body>
+</html>
