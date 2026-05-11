@@ -1,0 +1,24 @@
+.git
+.gitconfig
+.workspace
+.idea
+.vscode
+.DS_Store
+/dom/*.md
+.workbuddy
+.codebuddy
+
+# OpenClaw Agent 工作区文件
+.openclaw/
+AGENTS.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md
+TOOLS.md
+USER.md
+MEMORY.md
+memory/
+BOOTSTRAP.md
+
+/docs/资源图片
+/docs/lobster-xhs-presentation.html

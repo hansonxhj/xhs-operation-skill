@@ -34,14 +34,22 @@ xhs-operation-skill 是专为"超市巡检"兼职招聘场景设计的小红书�
 
 或手动安装：
 ```bash
-git clone https://github.com/autoclaw-cc/xiaohongshu-skills.git ~/.qclaw/skills/xiaohongshu-skills
+# 检查当前环境是否已安装 xiaohongshu-skills
+which xhs
+# 或
+xhs --version
+
+# 如果未安装，则克隆到当前工作区
+git clone https://github.com/autoclaw-cc/xiaohongshu-skills.git xiaohongshu-skills
+cd xiaohongshu-skills
+uv sync
 ```
 
 ### 3. 首次登录
 
 首次使用需要扫码登录小红书：
 ```bash
-cd ~/.qclaw/skills/xiaohongshu-skills
+cd xiaohongshu-skills
 python -m xhs login
 ```
 扫码后登录状态会保存，后续无需重复登录。
@@ -58,8 +66,8 @@ python -m xhs login
 
 **执行流程：**
 ```
-1. 随机选择1-3张巡检图片
-2. 随机选择一个产品类别（脉动/牛奶/牙膏/调味品）
+1. 从 images/ 目录随机选择1-3张图片（按产品分类）
+2. 随机选择一个产品类别（饮料/牛奶/牙膏/调味品）
 3. 生成自然不AI的文案
 4. 自动发布
 5. 更新发帖记录
@@ -122,20 +130,33 @@ python -m xhs login
 ### 场景5：一键日常运营（推荐）
 
 **触发方式：**
-- 直接说："日常运营"
-- 或说："一键执行"
+- 直接说："开始小红书自动化运营"
+- 或说："执行自动化运营"
+- 或说："启动 xhs 运营"
 
-**执行流程：**
+**执行机制：**
 ```
-1. 环境检查
-2. 账号保活（10-20分钟）
-3. 发帖检查（超过48小时则发帖）
-4. 评论引流（方式A + 方式B）
-5. 回复评论（10-15条）
-6. 更新记录 + 生成日报
+每天 08:00 环境检查与任务调度（自动执行）
+         ↓
+1. 检查环境（xiaohongshu-skills、Chrome、登录状态）
+         ↓
+2. 为今天的其他任务随机生成执行时间
+         ↓
+3. 创建一次性任务（如今天尚未创建）
+   · 账号保活：09:00-18:00 随机
+   · 评论引流：10:00-20:00 随机
+   · 回复评论：11:00-21:00 随机
+   · 自动发帖：每3天，09:00-20:00 随机
+         ↓
+4. 各任务在随机时间自动执行
 ```
 
-**适合：** 每天日常维护，一次搞定所有任务
+**优势：**
+- ✅ 无固定时间规律，避免风控
+- ✅ 每天执行时间都不同
+- ✅ 各任务之间至少间隔1小时
+
+**适合：** 每天自动运营，无需手动干预
 
 ---
 

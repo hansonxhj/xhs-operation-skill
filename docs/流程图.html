@@ -109,15 +109,11 @@ flowchart TB
         <div class="diagram-title">🚀 流程一：自动环境检测与安装</div>
         <div class="mermaid">
 flowchart TD
-    A([用户激活 Skills]) --> B{检查自定义路径}
-    B -->|XHS_SKILLS_PATH| C[使用自定义路径]
-    B -->|无配置| D[使用默认路径 ~/.qclaw/skills/]
+    A([用户激活 Skills]) --> B{检查 xiaohongshu-skills 是否已安装}
 
-    C --> E{路径是否存在?}
-    D --> E
-    E -->|否| F[git clone xiaohongshu-skills]
+    B -->|未安装| F[git clone xiaohongshu-skills]
+    B -->|已安装| H[检查Python依赖]
     F --> G[uv sync 安装依赖]
-    E -->|是| H[检查Python依赖]
 
     G --> H
     H --> I{依赖完整?}
@@ -383,39 +379,45 @@ flowchart TD
 
     <!-- 批量运营 -->
     <div class="diagram-section" id="batch">
-        <div class="diagram-title">⚡ 流程六：批量日常运营（一键执行）</div>
+        <div class="diagram-title">⚡ 流程六：批量日常运营（自动化调度）</div>
         <div class="mermaid">
 flowchart TD
-    A([用户说: 日常运营]) --> B[Step1 环境检查]
-    B --> C{xhs-cli可用?}
+    A([每天 08:00 自动执行]) --> B[Step1 环境检查]
+    B --> C{环境正常?}
     C -->|否| D[自动修复]
-    C -->|是| E[Step2 账号保活]
+    C -->|是| E[Step2 随机生成时间]
+
     D --> E
+    E --> F[为今天任务随机生成执行时间]
+    F --> G["账号保活: 09:00-18:00 随机"]
+    F --> H["评论引流: 10:00-20:00 随机"]
+    F --> I["回复评论: 11:00-21:00 随机"]
+    F --> J["自动发帖: 每3天, 09:00-20:00 随机"]
 
-    E --> F[浏览10-20分钟]
-    F --> G[Step3 发帖检查]
-    G --> H{今日已发帖?}
-    H -->|是| I[跳过发帖]
-    H -->|否| J{距上次>48h?}
-    J -->|是| K[执行发帖]
-    J -->|否| I
+    G --> K[创建一次性任务]
+    H --> K
+    I --> K
+    J --> K
 
-    I --> L[Step4 评论引流]
-    K --> L
-    L --> M["方式A: 2-3条<br/>方式B: 20-25条"]
+    K --> L[Step3 各任务在随机时间自动执行]
+    L --> M[账号保活: 浏览10-20分钟]
+    L --> N[评论引流: 20-25条]
+    L --> O[回复评论: 10-15条]
+    L --> P[自动发帖: 距上次>72h才执行]
 
-    M --> N[Step5 回复评论]
-    N --> O[回复10-15条]
+    M --> Q[Step4 更新记录]
+    N --> Q
+    O --> Q
+    P --> Q
 
-    O --> P[Step6 更新记录]
-    P --> Q[生成运营日报]
-    Q --> R([✓ 日常运营完成])
+    Q --> R[生成运营日报]
+    R --> S([✓ 日常运营完成])
 
     style A fill:#4CAF50,color:#fff
-    style R fill:#4CAF50,color:#fff
-    style K fill:#2196F3,color:#fff
-    style L fill:#E91E63,color:#fff
-    style N fill:#9C27B0,color:#fff
+    style S fill:#4CAF50,color:#fff
+    style P fill:#2196F3,color:#fff
+    style N fill:#E91E63,color:#fff
+    style O fill:#9C27B0,color:#fff
         </div>
     </div>
 
@@ -468,8 +470,7 @@ flowchart LR
 flowchart TD
     subgraph input["输入文件"]
         IN1["小红书自动化推文提示词.md<br/>(参考风格)"]
-        IN2["发帖图片/<br/>饮料/牛奶/牙膏/调味品"]
-        IN3["巡检图片.json"]
+        IN2["images/ 目录<br/>饮料图片.json<br/>牛奶图片.json<br/>牙膏图片.json<br/>调味品.json"]
     end
 
     subgraph records["记录文件"]
@@ -486,7 +487,6 @@ flowchart TD
 
     IN1 --> |参考| OU1
     IN2 --> |图片| OU1
-    IN3 --> |图片路径| OU1
 
     OU1 --> |记录| RE1
     OU2 --> |记录| RE2
